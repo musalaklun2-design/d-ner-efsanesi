@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- saved from url=(0039)http://localhost/musan%C4%B1nsitesi.php -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Döner Master ULTRA</title>
+
+<style>
+body{
+    margin:0;
+    background:#1b1b1b;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.box{
+    margin:15px;
+}
+
+#sis{
+    width:130px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>🍖 Döner Master ULTRA</h1>
+
+<p>💰 Para: 500 TL</p>
+<p>📅 Gün: 1</p>
+<p>👥 Günlük Müşteri: 0/5</p>
+
+<hr>
+
+<h2>👤 Müşteri Siparişi</h2>
+<p>
+Sade</p>
+
+<hr>
+
+<h2>1️⃣ Döneri Kes</h2>
+<img id="sis" src="./Döner Master ULTRA_files/kebab-2361229_960_720.png">
+<p>Kesilen Et: <span id="et">0</span></p>
+
+<hr>
+
+<h2>2️⃣ Lavaş Aç</h2>
+<button onclick="lavashAc()">Lavaş Aç</button>
+<p id="lavashDurum">Kapalı</p>
+
+<hr>
+
+<h2>3️⃣ Malzemeler</h2>
+<button onclick="toggleMarul()">🥬 Marul</button>
+<button onclick="toggleTursu()">🥒 Turşu</button>
+<p id="malzemeDurum"></p>
+
+<hr>
+
+<h2>4️⃣ Sar</h2>
+<button onclick="sar()">Dürümü Sar</button>
+<p id="sarDurum">Sarılmadı</p>
+
+<hr>
+
+<form method="post" id="form">
+<input type="hidden" name="marul" id="marulInput" value="0">
+<input type="hidden" name="tursu" id="tursuInput" value="0">
+<input type="hidden" name="teslim" value="1">
+<button type="button" onclick="teslimEt()">Müşteriye Ver</button>
+</form>
+
+<p></p>
+
+<form method="post">
+<button name="reset">🔄 Sıfırla</button>
+</form>
+
+<script>
+let et = 0;
+let lavash = false;
+let marul = 0;
+let tursu = 0;
+let sarildi = false;
+
+document.getElementById("sis").onclick = function(){
+    et++;
+    document.getElementById("et").innerText = et;
+}
+
+function lavashAc(){
+    if(et >= 3){
+        lavash = true;
+        document.getElementById("lavashDurum").innerText = "Açıldı";
+    } else {
+        alert("En az 3 et kesmelisin!");
+    }
+}
+
+function toggleMarul(){
+    if(!lavash){ alert("Önce lavaş aç!"); return; }
+    marul = marul ? 0 : 1;
+    document.getElementById("marulInput").value = marul;
+    guncelleMalzeme();
+}
+
+function toggleTursu(){
+    if(!lavash){ alert("Önce lavaş aç!"); return; }
+    tursu = tursu ? 0 : 1;
+    document.getElementById("tursuInput").value = tursu;
+    guncelleMalzeme();
+}
+
+function guncelleMalzeme(){
+    let yazi = "";
+    if(marul) yazi += "🥬 ";
+    if(tursu) yazi += "🥒 ";
+    if(!marul && !tursu) yazi = "Boş";
+    document.getElementById("malzemeDurum").innerText = yazi;
+}
+
+function sar(){
+    if(lavash){
+        sarildi = true;
+        document.getElementById("sarDurum").innerText = "Sarılı";
+    } else {
+        alert("Önce lavaş aç!");
+    }
+}
+
+function teslimEt(){
+    if(et < 3){ alert("Yeterli et yok!"); return; }
+    if(!lavash){ alert("Lavaş açılmadı!"); return; }
+    if(!sarildi){ alert("Dürüm sarılmadı!"); return; }
+
+    document.getElementById("form").submit();
+}
+</script>
+
+
+</body></html>
